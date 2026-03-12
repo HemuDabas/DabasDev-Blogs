@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+:root[data-theme="default"] {
+  --brand-primary: #3b82f6;
+  --brand-primary-rgb: 59, 130, 246;
+  --brand-secondary: #6366f1;
+  --brand-soft: rgba(59, 130, 246, 0.1);
+  --brand-border-muted: rgba(59, 130, 246, 0.2);
+  --accent-glow: rgba(59, 130, 246, 0.5);
+}
+
+:root[data-theme="midnight"] {
+  --brand-primary: #a855f7;
+  --brand-primary-rgb: 168, 85, 247;
+  --brand-secondary: #6366f1;
+  --brand-soft: rgba(168, 85, 247, 0.1);
+  --brand-border-muted: rgba(168, 85, 247, 0.2);
+  --accent-glow: rgba(168, 85, 247, 0.5);
+}
+
+:root[data-theme="emerald"] {
+  --brand-primary: #10b981;
+  --brand-primary-rgb: 16, 185, 129;
+  --brand-secondary: #14b8a6;
+  --brand-soft: rgba(16, 185, 129, 0.1);
+  --brand-border-muted: rgba(16, 185, 129, 0.2);
+  --accent-glow: rgba(16, 185, 129, 0.5);
+}
+
+:root[data-theme="rose"] {
+  --brand-primary: #f43f5e;
+  --brand-primary-rgb: 244, 63, 94;
+  --brand-secondary: #ec4899;
+  --brand-soft: rgba(244, 63, 94, 0.1);
+  --brand-border-muted: rgba(244, 63, 94, 0.2);
+  --accent-glow: rgba(244, 63, 94, 0.5);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.transition-theme {
+  transition: all 0.3s ease-in-out;
+}
+
+.brand-gradient {
+  background: linear-gradient(to bottom right, var(--brand-primary), var(--brand-secondary));
+}
+
+.brand-border {
+  border-color: rgba(var(--brand-primary-rgb), 0.2);
+}
+
+.brand-glow {
+  box-shadow: 0 0 20px -5px var(--accent-glow);
+}
+
+.text-brand-primary {
+  color: var(--brand-primary);
+}
+
+.bg-brand-soft {
+  background-color: var(--brand-soft);
+}
+
+.border-brand-soft {
+  border-color: var(--brand-border-muted);
+}
+
+.theme-dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-dot-default { background-color: #3b82f6; }
+.theme-dot-midnight { background-color: #a855f7; }
+.theme-dot-emerald { background-color: #10b981; }
+.theme-dot-rose { background-color: #f43f5e; }
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg) translate(-50%, -50%); }
+  to { transform: rotate(360deg) translate(-50%, -50%); }
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+  transform-origin: top left;
+}
